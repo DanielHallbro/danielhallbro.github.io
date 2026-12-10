@@ -173,6 +173,7 @@ body {
 }
 
 main {
+  min-width: 0;
   max-width: 680px;
   margin: 0 auto;
   padding: 3rem 2rem 5rem;
@@ -243,6 +244,15 @@ main {
     color: #94a3b8;
     line-height: 1.75;
     margin-bottom: 1rem;
+  }
+
+  :global(.content img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1.5rem 0;
+    border: 0.5px solid #252a35;
+    border-radius: 8px;
   }
 
   :global(.content em) {
