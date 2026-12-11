@@ -2,12 +2,12 @@
 title: "CS26 Workshop - GitHub as a Portfolio"
 tag: "Workshop"
 date: "December 2026"
-description: "A workshop for my class on using GitHub as a portfolio, with a live demo where we created a repo and pushed code with Claude Code."
+description: "A workshop I prepared and ran for the CS26 class on using GitHub as a portfolio, with a live demo where we created a repo and pushed code with Claude Code."
 ---
 
 ## The workshop
 
-On 9 December I held a workshop for my class, CS26 at Frans Schartaus Handelsinstitut. Around 30-35 students came and it ran for about 45 minutes with questions. The topic was GitHub as a portfolio: why recruiters and LIA supervisors look at your profile, what you can put there and how to get a free portfolio site with GitHub Pages.
+On 9 December I held a workshop for CS26, the class below mine at Frans Schartaus Handelsinstitut. I was selected to prepare and run it. Around 30-35 students came and it ran for about 45 minutes with questions. The topic was GitHub as a portfolio: why recruiters and LIA supervisors look at your profile, what you can put there and how to get a free portfolio site with GitHub Pages.
 
 The slides are in Swedish. You can [browse them here](https://danielhallbro.github.io/CS26-Workshop/) or look at [the repo](https://github.com/DanielHallbro/CS26-Workshop). The slide viewer is a single index.html served by GitHub Pages, which is the same setup the slides walk through.
 
