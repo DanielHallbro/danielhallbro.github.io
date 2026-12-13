@@ -3,7 +3,7 @@ title: "Network Intrusion Detection - MLOps Pipeline"
 tag: "Security Monitoring"
 techs: ["Docker", "Kubernetes", "FastAPI", "CI/CD", "MLflow", "Airflow"]
 github: "https://github.com/DanielHallbro/MLOps_Pipeline"
-date: "Spring 2026"
+date: "July 2026"
 description: "End-to-end MLOps pipeline for network intrusion detection - from raw data to a served, monitored and auto-scaling prediction API with security-focused observability."
 ---
 
@@ -17,10 +17,12 @@ Training and experiment tracking runs through MLflow, with Apache Airflow handli
 
 FastAPI runs in a local Kubernetes cluster via minikube, with a Horizontal Pod Autoscaler scaling between 1 and 4 replicas under load. CI on GitHub Actions spins up a fully isolated copy of the stack on every push - separate credentials, a dummy model trained on synthetic data - and smoke-tests the real API code path before tearing everything down.
 
+Before publishing I hardened the stack. Services are bound to localhost, containers run as non-root and I did a security review of the setup.
+
 ## What I learned
 
-Model evaluation is harder than it looks. Published results on UNSW-NB15 range from 77% to 99% F1 depending on whether the evaluation used the official split or an easier random resample. Using the official, harder split gave around 91% - a result that looks modest until you understand what it's actually measuring.
+Model evaluation is harder than it looks. Published results on UNSW-NB15 range from 77% to 99% F1 depending on whether the evaluation used the official split or an easier random resample. Using the official, harder split gave an F1 of 0.92. That result looks modest until you understand what it's actually measuring.
 
-This was the most technically complex project I've built. The stack has a lot of moving parts and debugging across them meant making decisions, hitting walls, backing out and finding a different path. That cycle — choosing an approach, discovering why it doesn't work, rethinking it - is something development teams do constantly, and going through it here made that very concrete.
+This was the most technically complex project I've built. The stack has a lot of moving parts and debugging across them meant making decisions, hitting walls, backing out and finding a different path. Development teams go through that cycle all the time. You choose an approach, find out why it doesn't work and rethink it. Going through it here made that very concrete.
 
 The Kubernetes addition taught something less obvious: adding a new orchestration layer can quietly invalidate assumptions the rest of the stack didn't know it was making. The fix wasn't complicated, but finding it required understanding exactly why the pod couldn't reach MLflow - not just that it couldn't.

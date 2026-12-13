@@ -4,12 +4,16 @@ tag: Web application security
 techs: [Burp Suite, Nuclei, SQLmap, Gobuster, Docker]
 github: https://github.com/DanielHallbro/OWASP_Juice_Shop_Analysis
 date: February 2026
-description: Black/Grey box penetration test of OWASP Juice Shop. Custom Kali toolset with automated exploitation scripts for OWASP Top 10 vulnerabilities.
+description: Black-box test of OWASP Juice Shop in an isolated Docker lab. 9 vulnerabilities rated with CVSS, 2 critical and 4 high, each with a fix mapped to OWASP Top 10 and CWE.
 ---
 
 ## Overview
 
-A black/grey box penetration test of OWASP Juice Shop v19.1.1, conducted as part of a course assignment. The entire engagement ran inside an isolated Docker network - a vulnerable Node.js target and a custom Kali attacker container with a pre-built toolset. The goal was to identify and exploit vulnerabilities mapped to the OWASP Top 10:2025.
+A black-box penetration test of OWASP Juice Shop v19.1.1, done as a course assignment. The entire engagement ran inside an isolated Docker network - a vulnerable Node.js target and a custom Kali attacker container with a pre-built toolset. The goal was to identify and exploit vulnerabilities mapped to the OWASP Top 10:2025.
+
+## Findings
+
+I documented 9 vulnerabilities and rated them with CVSS: 2 critical and 4 high. The worst were SQL injection that dumped the full user table and a mass assignment flaw that let anyone register as admin. For each one I traced the root cause, like an API that trusted every field in the request, and wrote a fix mapped to OWASP Top 10 and CWE.
 
 ## What I built
 
