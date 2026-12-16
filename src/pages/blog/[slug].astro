@@ -57,7 +57,7 @@ const otherPosts = allPosts.filter(p => p.id !== post.id);
         </div>
       </main>
 
-      <aside>
+      <aside aria-label="Other posts">
         <div class="sidebar-inner">
           <div class="sidebar-label">Other posts</div>
           <ul class="sidebar-list">
@@ -166,13 +166,18 @@ body {
   margin: 0 auto;
   padding: 3rem 2rem 5rem;
   display: grid;
-  grid-template-columns: 1fr 220px;
+  /* Mobile first - one column, sidebar after the article */
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "main"
+    "aside";
   gap: 3rem;
   align-items: start;
   flex: 1;
 }
 
 main {
+  grid-area: main;
   min-width: 0;
   max-width: 680px;
   margin: 0 auto;
@@ -260,10 +265,9 @@ main {
     font-style: italic;
   }
 
-  /* Sidebar */
+  /* Sidebar - sticky only in the desktop media query below */
   aside {
-    position: sticky;
-    top: 6rem;
+    grid-area: aside;
   }
 
   .sidebar-inner {
@@ -328,31 +332,42 @@ main {
 
   .sidebar-link:hover .sidebar-title { color: #e2e8f0; }
 
-  @media (max-width: 768px) {
+  /* Desktop - article left, sticky sidebar right. 900px keeps the text column at ~500px+ */
+  @media (min-width: 901px) {
     .page-layout {
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr 220px;
+      grid-template-areas: "main aside";
     }
 
     aside {
-      position: static;
-      order: -1;
+      position: sticky;
+      top: 6rem;
+    }
+  }
+
+  /* Mobile - single 1.25rem side margin, full width list with tag above the title */
+  @media (max-width: 900px) {
+    nav, footer {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
     }
 
-    .sidebar-list {
-      flex-direction: row;
-      flex-wrap: wrap;
-      gap: 6px;
+    .page-layout {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+
+    main {
+      padding-left: 0;
+      padding-right: 0;
     }
 
     .sidebar-link {
-      flex-direction: row;
-      align-items: center;
-      gap: 6px;
-      padding: 0.4rem 0.625rem;
+      padding: 0.5rem 0.625rem;
     }
 
     .sidebar-title {
-      font-size: 11px;
+      font-size: 13px;
     }
   }
 </style>
