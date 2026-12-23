@@ -1,6 +1,7 @@
 ---
 title: IOC Analyzer
 tag: Threat intel
+category: "defensive"
 techs: [Python, VirusTotal, AbuseIPDB, IPinfo.io, JA4+, Anthropic/Gemini API]
 github: https://github.com/DanielHallbro/IOC_Analyzer
 date: "2025 - ongoing"

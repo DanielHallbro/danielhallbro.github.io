@@ -31,10 +31,16 @@ const projects = await getCollection('projects');
         <h1>Projects</h1>
       </div>
 
+      <div class="legend">
+    <span class="defensive">Defensive</span>
+    <span class="offensive">Offensive</span>
+    <span class="devsecops">Cloud &amp; DevSecOps</span>
+  </div>
+
       <div class="grid">
         {projects.map(project => (
           <div class="card">
-            <div class="card-tag">{project.data.tag}</div>
+            <div class={`card-tag ${project.data.category ?? ''}`}>{project.data.tag}</div>
             <h3>{project.data.title}</h3>
             <p>{project.data.description}</p>
             <div class="techs">
@@ -264,6 +270,26 @@ main {
     display: inline-block;
     margin-bottom: 0.625rem;
   }
+
+
+  .card-tag.defensive, .tag.defensive { color: #60a5fa; background: rgba(96,165,250,0.1); }
+  .card-tag.offensive, .tag.offensive { color: #f87171; background: rgba(248,113,113,0.1); }
+  .card-tag.devsecops, .tag.devsecops { color: #c084fc; background: rgba(192,132,252,0.1); }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #64748b;
+    margin-bottom: 1.25rem;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend span::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .legend .defensive::before { background: #60a5fa; }
+  .legend .offensive::before { background: #f87171; }
+  .legend .devsecops::before { background: #c084fc; }
 
   .card h3 {
     font-family: 'Space Grotesk', sans-serif;

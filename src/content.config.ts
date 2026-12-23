@@ -6,6 +6,7 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     tag: z.string(),
+    category: z.enum(['defensive', 'offensive', 'devsecops']).optional(),
     techs: z.array(z.string()),
     github: z.string().optional(),
     privateNote: z.string().optional(),

@@ -1,6 +1,7 @@
 ---
 title: "Incident Response Lab"
 tag: "Incident response"
+category: "defensive"
 techs: ["Wazuh", "YARA", "VirusTotal", "Velociraptor", "Snort", "VirtualBox"]
 github: "https://github.com/DanielHallbro/incident-response-lab"
 demo: "https://www.youtube.com/watch?v=pCp60H4FnLY"

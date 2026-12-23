@@ -1,6 +1,7 @@
 ---
 title: OWASP Juice Shop Analysis
 tag: Web application security
+category: "offensive"
 techs: [Burp Suite, Nuclei, SQLmap, Gobuster, Docker]
 github: https://github.com/DanielHallbro/OWASP_Juice_Shop_Analysis
 date: February 2026

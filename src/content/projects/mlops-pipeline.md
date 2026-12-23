@@ -1,6 +1,7 @@
 ---
 title: "Network Intrusion Detection - MLOps Pipeline"
 tag: "Security Monitoring"
+category: "devsecops"
 techs: ["Docker", "Kubernetes", "FastAPI", "CI/CD", "MLflow", "Airflow"]
 github: "https://github.com/DanielHallbro/MLOps_Pipeline"
 date: "July 2026"

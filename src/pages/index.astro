@@ -56,9 +56,42 @@
 </section>
       <section class="section" id="projects">
   <div class="section-label">Projects</div>
+  <div class="legend">
+    <span class="defensive">Defensive</span>
+    <span class="offensive">Offensive</span>
+    <span class="devsecops">Cloud &amp; DevSecOps</span>
+  </div>
   <div class="grid">
     <div class="card">
-      <div class="card-tag">Cloud security</div>
+      <div class="card-tag defensive">Incident response</div>
+      <h3>Incident Response Lab</h3>
+      <p>Automated malware response on a Linux and a Windows endpoint. Detection, quarantine and network isolation in about 3-10 seconds, with no human in the loop.</p>
+      <div class="techs">
+        <span class="tech">Wazuh</span>
+        <span class="tech">YARA</span>
+        <span class="tech">Velociraptor</span>
+      </div>
+      <div class="card-overlay">
+        <a href="/projects/incident-response-lab" class="btn-overlay-primary">View project <i class="ti ti-arrow-right"></i></a>
+        <a href="https://github.com/DanielHallbro/incident-response-lab" target="_blank" class="btn-overlay-secondary"><i class="ti ti-brand-github"></i> GitHub</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-tag offensive">Exploitation PoC</div>
+      <h3>CVE-2022-36804 - Bitbucket RCE</h3>
+      <p>Full-chain lab reproduction of a null-byte argument injection in Bitbucket Server. Pre-auth RCE via the git archive endpoint.</p>
+      <div class="techs">
+        <span class="tech">Docker</span>
+        <span class="tech">Git</span>
+        <span class="tech">pspy64</span>
+      </div>
+      <div class="card-overlay">
+        <a href="/projects/cve-2022-36804" class="btn-overlay-primary">View project <i class="ti ti-arrow-right"></i></a>
+        <a href="https://github.com/DanielHallbro/CVE-2022-36804-Bitbucket-RCE-Analysis" target="_blank" class="btn-overlay-secondary"><i class="ti ti-brand-github"></i> GitHub</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-tag devsecops">Cloud security</div>
       <h3>AWS Security Project</h3>
       <p>Incident response simulation for a fictional SaaS company. ClickOps to Terraform IaC rewrite across eu-north-1.</p>
       <div class="techs">
@@ -72,7 +105,7 @@
       </div>
     </div>
     <div class="card">
-      <div class="card-tag">Threat intel</div>
+      <div class="card-tag defensive">Threat intel</div>
       <h3>IOC Analyzer</h3>
       <p>CLI tool for indicator-of-compromise analysis with JA4+ TLS fingerprinting and AI verdict layer.</p>
       <div class="techs">
@@ -86,7 +119,7 @@
       </div>
     </div>
     <div class="card">
-      <div class="card-tag">Security Monitoring</div>
+      <div class="card-tag devsecops">Security Monitoring</div>
       <h3>Network Intrusion Detection - MLOps Pipeline</h3>
       <p>End-to-end MLOps pipeline for network intrusion detection on UNSW-NB15. Served, monitored and auto-scaling prediction API.</p>
       <div class="techs">
@@ -100,7 +133,7 @@
       </div>
     </div>
     <div class="card">
-      <div class="card-tag">Web application security</div>
+      <div class="card-tag offensive">Web application security</div>
       <h3>OWASP Juice Shop Analysis</h3>
       <p>Black-box test of OWASP Juice Shop in an isolated Docker lab. 9 vulnerabilities rated with CVSS, 2 critical and 4 high, each with a fix mapped to OWASP Top 10 and CWE.</p>
       <div class="techs">
@@ -438,6 +471,25 @@ footer {
   display: inline-block;
   margin-bottom: 0.625rem;
 }
+.card-tag.defensive, .tag.defensive { color: #60a5fa; background: rgba(96,165,250,0.1); }
+.card-tag.offensive, .tag.offensive { color: #f87171; background: rgba(248,113,113,0.1); }
+.card-tag.devsecops, .tag.devsecops { color: #c084fc; background: rgba(192,132,252,0.1); }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #64748b;
+    margin-bottom: 1.25rem;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend span::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .legend .defensive::before { background: #60a5fa; }
+  .legend .offensive::before { background: #f87171; }
+  .legend .devsecops::before { background: #c084fc; }
+
 .card h3 {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 14px;

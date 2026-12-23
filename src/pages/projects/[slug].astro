@@ -39,7 +39,7 @@ const { Content } = await render(project);
       </div>
 
       <div class="header">
-        <div class="tag">{project.data.tag}</div>
+        <div class={`tag ${project.data.category ?? ''}`}>{project.data.tag}</div>
         <h1>{project.data.title}</h1>
         <div class="meta">
           {project.data.techs.map(tech => (
@@ -203,6 +203,11 @@ main {
     display: inline-block;
     margin-bottom: 1rem;
   }
+
+
+  .card-tag.defensive, .tag.defensive { color: #60a5fa; background: rgba(96,165,250,0.1); }
+  .card-tag.offensive, .tag.offensive { color: #f87171; background: rgba(248,113,113,0.1); }
+  .card-tag.devsecops, .tag.devsecops { color: #c084fc; background: rgba(192,132,252,0.1); }
 
   h1 {
     font-family: 'Space Grotesk', sans-serif;

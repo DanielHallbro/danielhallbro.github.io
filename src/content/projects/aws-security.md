@@ -1,6 +1,7 @@
 ---
 title: AWS Security Project
 tag: Cloud security
+category: "devsecops"
 techs: [Terraform, AWS, IAM, CloudTrail, S3]
 github: https://github.com/DanielHallbro/AWS_Cloud_Security_Project
 date: May 2026
