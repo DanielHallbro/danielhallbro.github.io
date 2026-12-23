@@ -10,6 +10,7 @@ const projects = defineCollection({
     github: z.string().optional(),
     privateNote: z.string().optional(),
     live: z.string().url().optional(),
+    demo: z.string().url().optional(),
     date: z.string(),
     description: z.string(),
   }),
